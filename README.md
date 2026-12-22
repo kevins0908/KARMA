@@ -3,7 +3,7 @@
 **Kalman-Anchored Residual Masked Adaptation**  
 Occlusion-aware motion prediction for sports multi-object tracking
 
-[Paper (PDF)](docs/KARMA_report.pdf)
+[Paper (PDF)](docs/KARMA_report.pdf) · [Slides (PDF)](docs/KARMA_slides.pdf)
 
 Given six observed bounding boxes for one player, KARMA predicts the box 1–16 frames ahead. A Kalman filter estimates position and velocity. An Ornstein–Uhlenbeck (OU) model discounts the influence of that velocity over time. A modified DiffMOT network learns a correction to the resulting forecast.
 
@@ -35,7 +35,7 @@ KARMA reduced mean error by **10.2%** relative to DiffMOT and by **13.6%** at 16
 ## Verify the results without a GPU
 
 ```bash
-git clone https://github.com/gimagyeong2-cell/KARMA.git
+git clone https://github.com/kevins0908/KARMA.git
 cd KARMA
 python3 scripts/verify_results.py
 ```
@@ -56,6 +56,7 @@ The network predicts a normalized correction to the Kalman–OU forecast. The co
 | [notebooks](notebooks/) | Original experiment workflows with outputs stripped |
 | [DiffMOT tracking baseline](baselines/diffmot_colab/) | Colab setup, TrackEval script and scores for 45 videos (HOTA 77.409, IDF1 79.286). These scores apply only to the original tracker. |
 | [analysis](analysis/) | Earlier detector gap study on the original tracker |
+| [experiments](experiments/) | Early anchor study, hyperparameter search and first training round (Korean) |
 | [scripts](scripts/) | Verification, plotting and exploratory code |
 | [figures](figures/) | PNG, PDF and LaTeX report assets |
 
@@ -76,7 +77,7 @@ The synthetic test checks three untrained predictors on a stationary player. Plo
 
 ## SportsMOT data preparation
 
-Run the commands below from the repository root on Linux. If you have not cloned the project yet, run `git clone https://github.com/gimagyeong2-cell/KARMA.git && cd KARMA`.
+Run the commands below from the repository root on Linux. If you have not cloned the project yet, run `git clone https://github.com/kevins0908/KARMA.git && cd KARMA`.
 
 1. Review the [official SportsMOT instructions and distribution terms](https://github.com/MCG-NJU/SportsMOT#terms). This repository does not redistribute SportsMOT videos or annotations.
 2. Open the [official MCG-NJU download directory](https://huggingface.co/datasets/MCG-NJU/SportsMOT/tree/main/dataset). Download [val.tar](https://huggingface.co/datasets/MCG-NJU/SportsMOT/resolve/main/dataset/val.tar) for evaluation. Add [train.tar](https://huggingface.co/datasets/MCG-NJU/SportsMOT/resolve/main/dataset/train.tar) for training. You do not need `test.tar`.
