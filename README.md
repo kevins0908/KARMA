@@ -146,7 +146,7 @@ git -C DiffMOT checkout eada72e74e54c153b30674d277b97882edc568b8
 
 ### Evaluate trained KARMA
 
-Download the trained weights from the [v1.0 release](https://github.com/gimagyeong2-cell/KARMA/releases/download/v1.0/KARMA_results_final_models.zip) (about 627 MB), place the zip file in the repository root, and extract it as shown below. Otherwise follow Training first, then return to the repository root and replace `checkpoints/results_final` with `run/results_final` in the evaluation commands. The first command after extraction evaluates one sequence and the second evaluates the full validation split.
+Download the trained weights from the [weights branch](https://github.com/kevins0908/KARMA/raw/weights/KARMA_results_final_models.zip) (about 627 MB), place the zip file in the repository root, and extract it as shown below. Otherwise follow Training first, then return to the repository root and replace `checkpoints/results_final` with `run/results_final` in the evaluation commands. The first command after extraction evaluates one sequence and the second evaluates the full validation split.
 ```bash
 unzip KARMA_results_final_models.zip 'results_final/*/best.pt' -d checkpoints
 python3 evaluate.py --model ou --seed 0 --checkpoint checkpoints/results_final/seed0/ou/best.pt --sequence v_00HRwkvvjtQ_c001
